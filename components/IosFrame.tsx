@@ -8,7 +8,7 @@ interface IosFrameProps {
   className?: string;
   time?: string;
   battery?: number;
-  darkMode?: boolean;
+  scale?: number;
 }
 
 const IosFrame = ({
@@ -16,24 +16,22 @@ const IosFrame = ({
   className,
   time = "9:41",
   battery = 100,
-  darkMode = false,
+  scale = 1,
 }: IosFrameProps) => {
-  const textColor = darkMode ? "text-white" : "text-black";
-  const bgColor = darkMode ? "bg-black" : "bg-white";
-
   return (
-    <div className={cn(
-      "inline-block p-[12px] bg-[#111] rounded-[60px] shadow-[0_40px_100px_rgba(0,0,0,0.15)] relative",
-      className
-    )}>
+    <div 
+      style={{ transform: `scale(${scale})` }}
+      className={cn(
+        "inline-block p-[12px] bg-foreground rounded-[60px] shadow-[0_40px_100px_rgba(0,0,0,0.1)] dark:shadow-[0_40px_100px_rgba(0,0,0,0.5)] relative transition-all duration-500",
+        className
+      )}
+    >
       <div className={cn(
-        "relative rounded-[48px] overflow-hidden w-[320px] h-[690px]",
-        bgColor
+        "relative rounded-[48px] overflow-hidden w-[320px] h-[690px] bg-background transition-colors duration-500"
       )}>
         {/* Status Bar */}
         <div className={cn(
-          "absolute top-0 left-0 right-0 h-[54px] flex items-center justify-between px-8 text-xs font-semibold z-20 pointer-events-none",
-          textColor
+          "absolute top-0 left-0 right-0 h-[54px] flex items-center justify-between px-8 text-xs font-semibold z-20 pointer-events-none text-foreground"
         )}>
           <span>{time}</span>
           <div className="flex gap-1.5 items-center">
@@ -49,7 +47,7 @@ const IosFrame = ({
         </div>
 
         {/* Dynamic Island */}
-        <div className="absolute top-3 left-1/2 -translate-x-1/2 w-[124px] h-[36px] bg-black rounded-full z-30" />
+        <div className="absolute top-3 left-1/2 -translate-x-1/2 w-[124px] h-[36px] bg-black dark:bg-[#1a1a1a] rounded-full z-30" />
 
         {/* Content */}
         <div className="absolute top-[54px] left-0 right-0 bottom-[34px] overflow-hidden">
@@ -58,8 +56,7 @@ const IosFrame = ({
 
         {/* Home Indicator */}
         <div className={cn(
-          "absolute bottom-2.5 left-1/2 -translate-x-1/2 w-[140px] h-1 rounded-full z-10",
-          darkMode ? "bg-white/30" : "bg-black/10"
+          "absolute bottom-2.5 left-1/2 -translate-x-1/2 w-[140px] h-1 rounded-full z-10 bg-foreground/10"
         )} />
       </div>
     </div>

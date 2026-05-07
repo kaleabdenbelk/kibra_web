@@ -1,0 +1,25 @@
+---
+title: Theming
+description: Learn how to customize the visual language of your Kibra components using CSS variables and Registry Blue.
+category: Core
+---
+
+Kibra uses a powerful theme engine based on CSS variables and NativeWind.
+
+## Registry Blue
+By default, all components use the **Registry Blue** primary color: `oklch(0.55 0.18 250)`.
+
+```css
+:root {
+  --primary: 0.55 0.18 250;
+}
+```
+
+## Dark Mode
+Kibra supports class-based dark mode out of the box.
+
+```tsx
+<View className="bg-background dark:bg-zinc-950">
+  <Text className="text-foreground">Hello</Text>
+</View>
+```

@@ -3,6 +3,8 @@
 import React from "react";
 import { Button } from "@/components/ui/button";
 import { HeroAnimation } from "@/components/HeroAnimation";
+import { ComponentShowcase } from "@/components/ComponentShowcase";
+import { ModeToggle } from "@/components/ModeToggle";
 import { motion } from "framer-motion";
 import { Terminal, Box, Cpu, Zap, Share2, Component } from "lucide-react";
 
@@ -10,64 +12,74 @@ const Features = [
   {
     icon: <Zap className="w-5 h-5" />,
     title: "Instant Setup",
-    desc: "npx kibra init bootstraps your Expo app with NativeWind, Navigation, and stable TypeScript configs in seconds.",
+    desc: "npx kibra init bootstraps your Expo app with NativeWind and Navigation in seconds.",
   },
   {
     icon: <Box className="w-5 h-5" />,
     title: "Registry-Based",
-    desc: "Don't bloat your project. Install only the primitives and screens you need through or registry-driven CLI.",
+    desc: "Install only the primitives and screens you need through high-velocity registry commands.",
   },
   {
     icon: <Share2 className="w-5 h-5" />,
     title: "Composable Logic",
-    desc: "Beyond just UI—install hooks, auth flows, and complex data patterns that just work together.",
+    desc: "Install hooks, auth flows, and complex data patterns that just work together.",
   },
 ];
 
 export default function Page() {
   return (
-    <div className="min-h-screen selection:bg-primary/20">
+    <div className="min-h-screen bg-background text-foreground selection:bg-primary/20 transition-colors duration-500 overflow-x-hidden">
       {/* Navigation */}
-      <nav className="fixed top-0 w-full z-50 px-8 py-6 flex justify-between items-center mix-blend-difference text-white">
-        <div className="text-xl font-bold tracking-tighter">KIBRA</div>
-        <div className="hidden md:flex gap-10 text-[11px] font-bold uppercase tracking-[0.2em] opacity-80">
-          <a href="#" className="hover:opacity-100 transition-opacity">Registry</a>
-          <a href="#" className="hover:opacity-100 transition-opacity">Docs</a>
-          <a href="#" className="hover:opacity-100 transition-opacity">Showcase</a>
+      <nav className="fixed top-0 w-full z-[100] px-8 py-6 flex justify-between items-center backdrop-blur-md border-b border-border/10 bg-background/50">
+        <div className="flex items-center gap-2 group cursor-pointer">
+            <div className="w-8 h-8 bg-primary rounded-xl flex items-center justify-center transition-transform group-hover:rotate-12">
+                <span className="text-primary-foreground font-black text-sm">K</span>
+            </div>
+            <div className="text-xl font-bold tracking-tighter">KIBRA</div>
         </div>
-        <Button variant="outline" className="rounded-full px-6 border-white/20 hover:bg-white/10 hidden md:flex">
-          Get Started
-        </Button>
+        
+        <div className="hidden md:flex gap-10 text-[11px] font-bold uppercase tracking-[0.2em] opacity-60">
+          <a href="#" className="hover:text-primary transition-colors">Registry</a>
+          <a href="#" className="hover:text-primary transition-colors">Docs</a>
+          <a href="#" className="hover:text-primary transition-colors">Showcase</a>
+        </div>
+
+        <div className="flex items-center gap-4">
+            <ModeToggle />
+            <Button className="rounded-full px-6 bg-foreground text-background hover:bg-foreground/90 font-bold hidden md:flex">
+              Sign In
+            </Button>
+        </div>
       </nav>
 
       <main>
-        {/* Hero Section */}
-        <section className="pt-32 pb-20 px-8 relative overflow-hidden">
-          <div className="max-w-7xl mx-auto flex flex-col lg:flex-row items-center gap-16 lg:gap-24">
+        {/* Hero Section - Viewport Height Optimized */}
+        <section className="min-h-screen relative flex items-center pt-20 pb-12 px-8">
+          <div className="max-w-7xl mx-auto w-full grid lg:grid-cols-2 items-center gap-12 lg:gap-20">
             
-            <div className="flex-1 text-center lg:text-left space-y-8">
+            <div className="text-center lg:text-left space-y-8 py-8">
               <motion.div 
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
+                initial={{ opacity: 0, x: -20 }}
+                animate={{ opacity: 1, x: 0 }}
                 transition={{ duration: 0.8 }}
-                className="space-y-4"
+                className="space-y-6"
               >
-                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-primary/20 bg-primary/5 text-[10px] font-bold uppercase tracking-wider text-primary">
+                {/* <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-primary/20 bg-primary/5 text-[10px] font-bold uppercase tracking-[0.2em] text-primary">
                     <span className="relative flex h-2 w-2">
                         <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
                         <span className="relative inline-flex rounded-full h-2 w-2 bg-primary"></span>
                     </span>
                     v0.1.0 Alpha — Registry Now Live
-                </div>
+                </div> */}
                 
-                <h1 className="font-serif text-6xl md:text-8xl leading-[0.9] tracking-tight">
+                <h1 className="font-serif text-5xl md:text-7xl xl:text-8xl leading-[0.9] tracking-tight">
                     Simply <br/>
-                    <span className="opacity-30 italic font-light">Engineered for</span> <br/>
+                    <span className="opacity-20 italic font-light">Engineered for</span> <br/>
                     Creativity.
                 </h1>
                 
-                <p className="text-xl text-foreground/60 max-w-xl mx-auto lg:mx-0 font-light leading-relaxed">
-                    Kibra is a modular React Native ecosystem designed to remove the friction of mobile development. Stop configuring, start building.
+                <p className="text-lg md:text-xl text-foreground/40 max-w-xl mx-auto lg:mx-0 font-light leading-relaxed">
+                    Kibra is the modular React Native ecosystem designed for performance. Stop configuring, start building beautiful apps.
                 </p>
               </motion.div>
 
@@ -77,28 +89,35 @@ export default function Page() {
                 transition={{ delay: 0.5 }}
                 className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4"
               >
-                <Button size="lg" className="rounded-full px-10 h-14 text-md font-bold">
-                  View Components
+                <Button size="lg" className="rounded-full px-10 h-14 text-md font-bold bg-primary text-primary-foreground hover:bg-primary/90 shadow-lg shadow-primary/20">
+                  Explore Registry
                 </Button>
-                <div className="flex items-center gap-3 px-6 h-14 rounded-full bg-black/5 font-mono text-sm border border-black/5">
-                  <Terminal className="w-4 h-4 opacity-40" />
-                  <span className="opacity-80">npx kibra init</span>
+                <div className="flex items-center gap-4 px-6 h-14 rounded-full bg-muted font-mono text-sm border border-border group cursor-pointer hover:border-primary/30 transition-all">
+                  <Terminal className="w-4 h-4 text-primary" />
+                  <span className="opacity-60">npx kibra init</span>
                 </div>
               </motion.div>
             </div>
 
-            <div className="flex-1 w-full max-w-md lg:max-w-none">
+            <div className="w-full flex justify-center lg:justify-end items-center max-h-[70vh]">
               <HeroAnimation />
             </div>
 
           </div>
+
+          {/* Scroll Indicator */}
+          <div className="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 opacity-20 hidden md:flex">
+             <div className="w-px h-12 bg-gradient-to-b from-foreground to-transparent" />
+          </div>
         </section>
 
+        {/* Component Showcase Section */}
+        <ComponentShowcase />
+
         {/* Features Section */}
-        <section className="py-32 px-8 bg-black/5">
+        <section className="py-32 px-8 bg-muted/40">
           <div className="max-w-7xl mx-auto">
-            <div className="h-[1px] w-full bg-black/10 mb-16" />
-            <div className="grid md:grid-cols-3 gap-16 lg:gap-24">
+            <div className="grid md:grid-cols-3 gap-12 lg:gap-24">
               {Features.map((f, i) => (
                 <motion.div 
                   key={i}
@@ -108,12 +127,12 @@ export default function Page() {
                   transition={{ delay: i * 0.2 }}
                   className="space-y-6"
                 >
-                  <div className="w-12 h-12 rounded-2xl bg-white border border-black/5 shadow-sm flex items-center justify-center text-primary">
+                  <div className="w-14 h-14 rounded-2xl bg-card border border-border shadow-sm flex items-center justify-center text-primary">
                     {f.icon}
                   </div>
                   <div className="space-y-3">
                     <h3 className="text-xl font-bold tracking-tight">{f.title}</h3>
-                    <p className="text-foreground/50 leading-relaxed text-sm">
+                    <p className="text-foreground/40 leading-relaxed text-sm font-light">
                       {f.desc}
                     </p>
                   </div>
@@ -124,33 +143,33 @@ export default function Page() {
         </section>
 
         {/* Call to Action */}
-        <section className="py-40 px-8 text-center bg-background">
-            <div className="max-w-3xl mx-auto space-y-12">
-                <h2 className="font-serif text-5xl md:text-7xl tracking-tighter leading-tight">
-                    Ready to <span className="italic opacity-40 font-light">actually</span> build?
+        <section className="py-48 px-8 text-center bg-background relative overflow-hidden">
+            <div className="max-w-4xl mx-auto space-y-12">
+                <h2 className="font-serif text-5xl md:text-7xl tracking-tight leading-[1]">
+                    Ready to build <br/>
+                    <span className="italic opacity-20 font-light">the future</span> of mobile?
                 </h2>
-                <div className="flex flex-col items-center gap-6">
-                    <Button size="lg" className="rounded-full px-12 h-16 text-lg font-bold">
-                        Start Your First Project
+                <div className="flex flex-col items-center gap-8">
+                    <Button size="lg" className="rounded-full px-16 h-16 text-lg font-bold bg-primary text-primary-foreground hover:scale-105 transition-transform shadow-xl shadow-primary/20">
+                        Bootstrap Now
                     </Button>
-                    <p className="text-sm opacity-40 font-mono tracking-widest uppercase">
-                        Requires Expo v53+ & Node 18+
-                    </p>
                 </div>
             </div>
         </section>
       </main>
 
       {/* Footer */}
-      <footer className="border-t border-black/5 py-12 px-8">
-        <div className="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-8 opacity-40 uppercase tracking-widest text-[10px] font-bold">
-          <div>© 2026 KIBRA ECOSYSTEM</div>
-          <div className="flex gap-10">
-            <a href="#" className="hover:text-primary transition-colors">GitHub</a>
-            <a href="#" className="hover:text-primary transition-colors">Twitter</a>
-            <a href="#" className="hover:text-primary transition-colors">Discord</a>
-          </div>
-          <div>MIT LICENSE</div>
+      <footer className="border-t border-border py-16 px-8 bg-muted/20">
+        <div className="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-8">
+            <div className="flex items-center gap-2">
+                <div className="w-6 h-6 bg-foreground rounded-lg flex items-center justify-center">
+                    <span className="text-background font-black text-[10px]">K</span>
+                </div>
+                <div className="text-md font-bold tracking-tighter">KIBRA</div>
+            </div>
+            <div className="opacity-20 text-[10px] font-mono uppercase tracking-widest text-center">
+                © 2026 Kibra Ecosystem • Built for the Registry Era
+            </div>
         </div>
       </footer>
     </div>

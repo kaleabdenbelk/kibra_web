@@ -1,0 +1,34 @@
+---
+title: Architecture & Philosophy
+description: Why did we build Kibra? And more importantly, how does it handle your code with such precision?
+category: Core
+---
+
+Welcome to the brain of Kibra. Here we explain why we exist and how our engine functions under the hood.
+
+## The "Blueprint" Philosophy
+Unlike traditional component libraries that ship compiled code in `node_modules`, Kibra ships **Blueprints**. 
+
+When you run `add`, you are not installing a package; you are "forking" a source file into your own codebase. This gives you 100% control over the styling, props, and behavior of your UI.
+
+---
+
+## Technical Core
+
+### 1. AST-Powered Dependency Detection
+Kibra doesn't use fragile Regex to find dependencies. We use the **TypeScript Compiler API** to parse your source code into an Abstract Syntax Tree (AST). 
+- We detect every `import` statement.
+- We distinguish between "External" (NPM) and "Registry" (Local) dependencies.
+- We auto-generate the `registry.json` metadata automatically.
+
+### 2. Template Interpolation Engine
+When a component is "teleported" from our registry to your project, it goes through our interpolation engine:
+- **Alias Mapping**: If your project uses `@ui/` instead of `@/components/ui`, Kibra detects this and rewrites the imports on the fly.
+- **Token Replacement**: We ensure perfect fitment regardless of your folder structure.
+
+---
+
+## Design Choices
+- **Zero-Dependency Runtime**: Once a component is in your project, it has no connection back to Kibra. You own the code.
+- **A11y First**: Every component in the Kibra registry must pass an accessibility audit.
+- **NativeWind Optimized**: Specifically tuned for Tailwind CSS in React Native.

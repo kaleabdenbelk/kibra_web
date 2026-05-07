@@ -1,0 +1,26 @@
+---
+title: Registry Guide
+description: The lifeblood of Kibra. Learn how the registry powers modular development and how you can host your own.
+category: Core
+---
+
+The Kibra Registry is a collection of high-quality React Native blueprints.
+
+## The Global Registry
+Hosted at `registry.kibra.dev`, this contains our official, audited primitives. Every component is battle-tested for Expo SDK 50+.
+
+## Private Registries
+Enterprise teams can host private registries. Simply point the CLI to your own JSON endpoint with the `--registry` flag.
+
+## How it works
+
+1. **Selection**: You choose a blueprint from the showroom.
+2. **Negotiation**: The CLI checks your projects dependencies and alias mapping. 
+3. **Injection**: The source code is injected directly into your `components/ui` folder.
+4. **Ownership**: The code is now yours. No further connection to the registry is required.
+
+---
+
+<InfoCallout type="warning">
+  Always ensure your `kibra.json` is up to date before adding components from a custom registry to avoid import conflicts.
+</InfoCallout>

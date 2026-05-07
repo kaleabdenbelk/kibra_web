@@ -1,0 +1,56 @@
+---
+title: Button
+description: The essential interaction primitive. Optimized for mobile touch targets while maintaining a desktop-grade aesthetic.
+category: Components
+---
+
+The button component is the primary interaction point for users. It supports multiple variants, sizes, and states.
+
+## Variants
+
+We provide three core variants out of the box.
+
+<ComponentStudio name="Core Variants" code={`import { Button } from "@/components/ui/button";
+
+export default function Example() {
+  return (
+    <div className="flex gap-4">
+      <Button variant="default">Primary</Button>
+      <Button variant="outline">Outline</Button>
+      <Button variant="ghost">Ghost</Button>
+    </div>
+  );
+}`}>
+  <div className="flex flex-wrap items-center gap-6">
+    <Button size="lg" className="rounded-full px-10 h-14 text-md font-bold bg-primary text-primary-foreground hover:bg-primary/90 shadow-lg shadow-primary/20">
+        Primary
+    </Button>
+    <Button size="lg" variant="outline" className="rounded-full px-10 h-14 text-md font-bold border-border/10">
+        Secondary
+    </Button>
+  </div>
+</ComponentStudio>
+
+## Installation
+
+Install the button blueprint via the registry:
+
+```bash
+npx kibra add button
+```
+
+## Features
+
+- **Registry Native**: No manual copying. The CLI handles versioning and dependencies.
+- **Themable**: Inherits Registry Blue tokens automatically via CSS variables.
+- **Accessible**: Passes WCAG 2.1 compliance for contrast and touch targets.
+
+## API Reference
+
+### Props
+
+| Prop | Type | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `variant` | `default \| outline \| ghost` | `default` | The visual style of the button. |
+| `size` | `default \| sm \| lg \| icon` | `default` | The size of the button. |
+| `asChild` | `boolean` | `false` | Whether to render as a child component (using Radix Slot). |

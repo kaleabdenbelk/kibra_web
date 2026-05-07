@@ -1,0 +1,20 @@
+---
+title: Customization
+description: Tailoring Kibra primitives to your specific brand requirements.
+category: Core
+---
+
+Since Kibra components are source-based, customization is as simple as editing the file.
+
+## Modifying Source
+When you run `npx kibra add button`, the file is created at `components/ui/button.tsx`. You can open this file and change:
+- Default Tailwind classes.
+- Framer Motion transition values.
+- Prop definitions.
+
+## Styling with Tailwind
+Use the `className` prop to override styles on the fly:
+
+```tsx
+<Button className="bg-red-500 rounded-none shadow-none" />
+```

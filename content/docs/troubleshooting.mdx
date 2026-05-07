@@ -1,0 +1,27 @@
+---
+title: Troubleshooting
+description: Running into issues? We've got you covered. Here are the most common solutions.
+category: Support
+---
+
+Here are the most common solutions to registry and configuration problems.
+
+## Common Issues
+
+### Why is NativeWind styles not showing?
+Check if you have NativeWind v4 installed correctly. Kibra relies on the `tailwind.config.js` being matched with your project aliases. Run `npx kibra setup-nativewind` to fix common issues.
+
+### Component imports are broken after 'add'
+This usually happens if your project uses unique aliases (like `src/*`) that weren't detected. Update your `kibra.json` aliases mapping and try adding the component again.
+
+### Is Kibra compatible with Expo Router?
+Yes! Kibra is built primarily for Expo Router environments. Our `create` template comes pre-configured with the latest navigation patterns.
+
+---
+
+## Need more help?
+Our community and core team are available on Discord and GitHub. We usually respond within a few hours.
+
+<InfoCallout type="info">
+  **Registry Status**: All systems are operational. Registry CDN is stable.
+</InfoCallout>
