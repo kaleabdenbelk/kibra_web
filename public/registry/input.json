@@ -1,10 +1,10 @@
 {
   "name": "input",
   "type": "registry:ui",
-  "dependencies": [
-    "{{UTILS_ALIAS}}"
+  "dependencies": [],
+  "registryDependencies": [
+    "utils"
   ],
-  "registryDependencies": [],
   "files": [
     {
       "path": "ui/input.tsx",

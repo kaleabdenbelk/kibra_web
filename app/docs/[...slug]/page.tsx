@@ -6,6 +6,8 @@ import { getDocBySlug, getAllDocSlugs } from "@/lib/mdx";
 // Custom Components
 import { ComponentStudio } from "@/components/docs/ComponentStudio";
 import { PremiumCallout } from "@/components/docs/PremiumCallout";
+import { NativeButton } from "@/components/registry/NativeButton";
+import { View, Text, Pressable, ScrollView } from "react-native";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { 
@@ -21,6 +23,11 @@ import { cn } from "@/lib/utils";
 
 const components = {
   ComponentStudio,
+  NativeButton,
+  View,
+  Text,
+  Pressable,
+  ScrollView,
   Button,
   Badge,
   Terminal,

@@ -6,29 +6,24 @@ category: Components
 
 The button component is the primary interaction point for users. It supports multiple variants, sizes, and states.
 
-## Variants
+## Native Implementation (Universal)
 
-We provide three core variants out of the box.
+Kibra primitives are designed first for React Native using **NativeWind v4**. This ensures your styles represent true mobile performance while maintaining a premium web aesthetic.
 
-<ComponentStudio name="Core Variants" code={`import { Button } from "@/components/ui/button";
+<ComponentStudio name="Native Button" code={`import { NativeButton } from "@/registry/NativeButton";
 
 export default function Example() {
   return (
-    <div className="flex gap-4">
-      <Button variant="default">Primary</Button>
-      <Button variant="outline">Outline</Button>
-      <Button variant="ghost">Ghost</Button>
-    </div>
+    <View className="flex-row gap-4 items-center">
+      <NativeButton label="Primary" variant="primary" />
+      <NativeButton label="Secondary" variant="secondary" />
+    </View>
   );
 }`}>
-  <div className="flex flex-wrap items-center gap-6">
-    <Button size="lg" className="rounded-full px-10 h-14 text-md font-bold bg-primary text-primary-foreground hover:bg-primary/90 shadow-lg shadow-primary/20">
-        Primary
-    </Button>
-    <Button size="lg" variant="outline" className="rounded-full px-10 h-14 text-md font-bold border-border/10">
-        Secondary
-    </Button>
-  </div>
+  <View className="flex-row items-center gap-6">
+    <NativeButton label="Primary" variant="primary" />
+    <NativeButton label="Secondary" variant="secondary" />
+  </View>
 </ComponentStudio>
 
 ## Installation
