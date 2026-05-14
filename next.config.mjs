@@ -15,7 +15,12 @@ const nextConfig = {
             "react-native$": "react-native-web",
         };
         return config;
-    }
+    },
+    turbopack: {
+        resolveAlias: {
+            "react-native": "react-native-web",
+        },
+    },
 }
 
 export default nextConfig
